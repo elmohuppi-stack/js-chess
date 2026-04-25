@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #eee;
+}
+
+#app {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #e0d6b0;
+}
+
+#status {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    min-height: 1.8rem;
+    color: #ccc;
+}
+
+#board {
+    display: inline-grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border: 4px solid #5a4a3a;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    user-select: none;
+}
+
+.cell {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.15s;
+}
+
+.cell.light {
+    background-color: #f0d9b5;
+}
+
+.cell.dark {
+    background-color: #b58863;
+}
+
+.cell.selected {
+    background-color: #7fc97f !important;
+}
+
+.cell.possible-move {
+    cursor: pointer;
+}
+
+.cell.possible-move::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cell.possible-capture {
+    cursor: pointer;
+}
+
+.cell.possible-capture::after {
+    content: '';
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    border: 4px solid rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.cell.last-move {
+    background-color: #cdd26a88 !important;
+}
+
+.cell.check {
+    background: radial-gradient(circle, #ff0000 0%, #ff4444 40%, transparent 70%) !important;
+}
+
+.cell:hover {
+    filter: brightness(1.1);
+}
+
+#new-game {
+    margin-top: 20px;
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    background: #4a7c59;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#new-game:hover {
+    background: #5d9b6e;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    min-height: 2rem;
+    color: #ffd700;
+}
